@@ -14,12 +14,17 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # PHPUnit must pass before anything ships (see tests.yml).
+  tests:
+    uses: ./.github/workflows/tests.yml
+
   # Ships the committed files straight to the VPS and builds them there: no image registry.
   # Same layout as `console vps:deploy` (linux-workspace): files land in APP_DIR with a
   # .deploy-manifest, and server-only .env files are never shipped or overwritten.
   # Secrets (environment "production"): DEPLOY_HOST, DEPLOY_USER, DEPLOY_SSH_PRIVATE_KEY,
   # optional DEPLOY_KNOWN_HOSTS (else ssh-keyscan) and DEPLOY_PATH (else APP_DIR below).
   deploy:
+    needs: tests
     runs-on: ubuntu-latest
     environment: production
     env:
