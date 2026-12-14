@@ -1,9 +1,9 @@
-# workspace-managed-sha256: 9191df6b44c40f8452d852087e8602aca82e38d2ea69360863f3e06ce251ba06
+# workspace-managed-sha256: ada4fdfd82760a1bc34fd8ca7ee256e25d9654739aa88e80240e7b1a26f9711d
 name: Workspace status
 
 on:
     workflow_run:
-        workflows: ["Deploy", "Release", "Workspace deploy", "Workspace formatting repair"]
+        workflows: ["Deploy", "Release", "Tests", "Workspace deploy", "Workspace formatting repair"]
         types: [completed]
 
 permissions:
