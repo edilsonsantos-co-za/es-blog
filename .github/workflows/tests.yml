@@ -34,7 +34,7 @@ jobs:
           restore-keys: composer-${{ runner.os }}-
 
       - name: Install PHP dependencies
-        run: composer install --prefer-dist --no-progress --no-interaction
+        run: composer install --prefer-dist --no-progress --no-interaction --no-scripts
 
       - name: Run PHPUnit
         run: vendor/bin/phpunit
